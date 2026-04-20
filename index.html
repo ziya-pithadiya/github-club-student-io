@@ -1,0 +1,136 @@
+<!-- ================= index.html ================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hack Club</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <h2>🚀 Hack Club</h2>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#join">Join</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <h1>Build. Learn. Collaborate.</h1>
+  <p>Student-led GitHub Club</p>
+</header>
+
+<section id="about" class="section">
+  <h2>About</h2>
+  <p>We build real projects and learn GitHub through peer learning.</p>
+</section>
+
+<section id="projects" class="section">
+  <h2>Our GitHub Projects</h2>
+  <div id="repo-container" class="repo-grid"></div>
+</section>
+
+<section id="join" class="section">
+  <h2>Join Us</h2>
+  <p>Start your coding journey with us.</p>
+</section>
+
+<footer>
+  <p>Made by Hack Club Students</p>
+</footer>
+
+<script>
+// 🔥 Replace with your GitHub username
+const username = "YOUR_GITHUB_USERNAME";
+
+fetch(`https://api.github.com/users/${username}/repos`)
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("repo-container");
+
+    data.forEach(repo => {
+      const card = document.createElement("div");
+      card.className = "repo-card";
+
+      card.innerHTML = `
+        <h3>${repo.name}</h3>
+        <p>${repo.description || "No description"}</p>
+        <a href="${repo.html_url}" target="_blank">View Repo</a>
+      `;
+
+      container.appendChild(card);
+    });
+  });
+</script>
+
+</body>
+</html>
+
+
+/* ================= style.css ================= */
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f172a;
+  color: white;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: #020617;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg,#2563eb,#9333ea);
+}
+
+.section {
+  padding: 40px;
+}
+
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 20px;
+}
+
+.repo-card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 10px;
+  transition: transform 0.2s;
+}
+
+.repo-card:hover {
+  transform: translateY(-5px);
+}
+
+.repo-card a {
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #020617;
+}
